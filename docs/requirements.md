@@ -38,7 +38,7 @@ The project adds the requirements below to these.
 
 | ID  | Requirement                                                                                                                                                                                                     | Status |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| U1  | Choose a built-in starting state: Town (40×40), City (80×80), State (180×180), World (1000×1000) or the hand-worked example (3×1).                                                                              | Done   |
+| U1  | Choose a built-in starting state: Region (120×120, selected at first), Town (40×40), City (80×80), State (180×180), World (1000×1000) or the hand-worked example (3×1).                                                                              | Done   |
 | U2  | Play, pause, advance one tick, and replay from tick 0.                                                                                                                                                          | Done   |
 | U3  | Set the speed from 1 to 60 ticks per second.                                                                                                                                                                    | Done   |
 | U4  | Change the rabbit birth chance, each species' average age, the death randomness and the update order. A change replays the same start with the new rules.                                                       | Done   |

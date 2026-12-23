@@ -22,7 +22,8 @@ from cheaper turns. Creating fewer objects helps too, but it is the smaller part
 | World jar, memory allocated in a typical tick | about 65 MB | about 2.5 MB | 26× |
 
 Times are medians of 11 runs, each in its own process, with the default
-settings (row-major order). Allocation is the median tick, over 5 runs. Held
+settings at the time (row-major order, rabbit birth chance 0.3; the default is
+now 0.2). Allocation is the median tick, over 5 runs. Held
 memory is one run, read after a garbage collection. Machine: Apple M4 Pro,
 Node 24.7.
 

@@ -16,7 +16,7 @@ pnpm bench      # time the object model against the compact model
 ## The rules (one tick)
 
 - **Rabbit:** moves to a random empty neighbour (N/E/S/W, walls at the edges).
-  If it moved, with probability **birth rate** it leaves a baby behind.
+  If it moved, with probability **birth rate** (default 0.2) it leaves a baby behind.
 - **Fox:** eats a neighbouring rabbit if there is one (+4 energy); otherwise it
   moves to an empty cell and loses 1 energy. At 0 it dies. If it moved and has
   ≥ 10 energy, with probability **birth rate** (default 1) it splits in two.

@@ -4,8 +4,21 @@ import { JarTextFormat } from "../../../jar/JarTextFormat";
 
 const generator = new ScenarioGenerator(mulberry32);
 
-/** Built-in, read-only starting states. Each is fully determined by its seed. */
+/**
+ * Built-in, read-only starting states. Each is fully determined by its seed.
+ * The app opens on the first one: big enough that both species normally survive
+ * the first crash, which they rarely do in the 40x40 Town jar.
+ */
 export const PRESET_SCENARIOS: readonly Scenario[] = [
+  generator.random({
+    name: "Region jar (120x120)",
+    width: 120,
+    height: 120,
+    seed: 42,
+    rabbitDensity: 0.2,
+    foxDensity: 0.04,
+    foxEnergy: 6,
+  }),
   generator.random({
     name: "Town jar (40x40, many foxes)",
     width: 40,

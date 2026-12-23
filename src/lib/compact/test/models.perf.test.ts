@@ -10,8 +10,8 @@
  */
 import { describe, expect, it } from "vitest";
 import { CompactSimulation, DEFAULT_SETTINGS, Simulation } from "../../application";
-import { PRESET_SCENARIOS } from "../../presentation/app/constants/presetScenarios";
 import { mulberry32 } from "../../util/Mulberry32";
+import { preset } from "../../../testing/helpers";
 
 const node = (
   globalThis as {
@@ -28,8 +28,8 @@ const memoryMB = () => {
 const median = (xs: number[]) => xs.slice().sort((a, b) => a - b)[Math.floor(xs.length / 2)]!;
 
 const runs = [
-  { scenario: PRESET_SCENARIOS[2]!, ticks: 200 }, // State jar, 180×180
-  { scenario: PRESET_SCENARIOS[3]!, ticks: 30 }, // World jar, 1000×1000
+  { scenario: preset("State jar"), ticks: 200 }, // State jar, 180×180
+  { scenario: preset("World jar"), ticks: 30 }, // World jar, 1000×1000
 ];
 const models = {
   objects: () => Simulation,

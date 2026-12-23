@@ -17,8 +17,9 @@ import { MAX_HISTORY_BUCKETS } from "../../../simulation/constants/historyDownsa
 import { PRESET_SCENARIOS } from "../../constants/presetScenarios";
 import { ComparePanel } from "../ComparePanel";
 import { COMPARISON_TICKS } from "../constants/comparePanel";
+import { preset } from "../../../../../testing/helpers";
 
-const town = PRESET_SCENARIOS[0]!;
+const town = preset("Town jar");
 const handWorked = PRESET_SCENARIOS[PRESET_SCENARIOS.length - 1]!;
 
 let element: HTMLElement;

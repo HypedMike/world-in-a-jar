@@ -2,9 +2,8 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_TRAITS } from "../../animal";
 import { Ecosystem, UPDATE_ORDERS } from "..";
 import { Mulberry32 } from "../../util/Mulberry32";
-import { PRESET_SCENARIOS } from "../../presentation/app/constants/presetScenarios";
 import { populateJar } from "../../jar";
-import { tickRows } from "../../../testing/helpers";
+import { tickRows, preset } from "../../../testing/helpers";
 
 describe("hand-worked update (docs/hand-worked-update.md)", () => {
   it("row-major: the rabbit acts first and escapes, the fox follows", () => {
@@ -27,7 +26,7 @@ describe("hand-worked update (docs/hand-worked-update.md)", () => {
 
 describe("Ecosystem.tick", () => {
   it("does not change the jar it is given", () => {
-    const jar = populateJar(PRESET_SCENARIOS[0]!, DEFAULT_TRAITS, new Mulberry32(1));
+    const jar = populateJar(preset("Town jar"), DEFAULT_TRAITS, new Mulberry32(1));
     const before = JSON.stringify(jar.toSnapshot());
     new Ecosystem("row-major").tick(jar, new Mulberry32(1));
     expect(JSON.stringify(jar.toSnapshot())).toBe(before);
@@ -35,7 +34,7 @@ describe("Ecosystem.tick", () => {
 
   for (const order of UPDATE_ORDERS) {
     it(`keeps the jar well-formed for 150 ticks (${order})`, () => {
-      let jar = populateJar(PRESET_SCENARIOS[1]!, DEFAULT_TRAITS, new Mulberry32(1));
+      let jar = populateJar(preset("City jar"), DEFAULT_TRAITS, new Mulberry32(1));
       const ecosystem = new Ecosystem(order);
       const random = new Mulberry32(3);
       for (let t = 0; t < 150; t++) {
@@ -57,7 +56,7 @@ describe("Ecosystem.tick", () => {
 describe("advance (in place) vs tick (copy)", () => {
   it.each(UPDATE_ORDERS)("%s: same run, and advance keeps the same jar object", (order) => {
     const ecosystem = new Ecosystem(order);
-    const start = PRESET_SCENARIOS[0]!;
+    const start = preset("Town jar");
     const ra = new Mulberry32(5);
     const rb = new Mulberry32(5);
     let copied = populateJar(start, DEFAULT_TRAITS, ra);

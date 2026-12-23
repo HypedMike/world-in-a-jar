@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  CompactSimulation,
   DEFAULT_SETTINGS,
   Simulation,
   historiesToCsv,
@@ -9,8 +10,9 @@ import {
 } from "..";
 import { PRESET_SCENARIOS } from "../../presentation/app/constants/presetScenarios";
 import { mulberry32 } from "../../util/Mulberry32";
+import { preset } from "../../../testing/helpers";
 
-const meadow = PRESET_SCENARIOS[0]!;
+const meadow = preset("Town jar");
 
 describe("Simulation (replay)", () => {
   it("the same scenario and settings give identical histories", () => {
@@ -26,6 +28,22 @@ describe("Simulation (replay)", () => {
     sim.replay();
     sim.runFor(50);
     expect(sim.history).toEqual(first);
+  });
+});
+
+describe("the start the app opens on", () => {
+  it("is the 120x120 Region jar, with a rabbit birth chance of 0.2", () => {
+    const { name, snapshot } = PRESET_SCENARIOS[0]!;
+    expect(name).toBe("Region jar (120x120)");
+    expect([snapshot.width, snapshot.height, snapshot.cells.length]).toEqual([120, 120, 14_400]);
+    expect(DEFAULT_SETTINGS.traits.rabbit.birthRate).toBe(0.2);
+  });
+
+  it("keeps both species alive for 1000 ticks on the default settings, in both models", () => {
+    const objects = new Simulation(PRESET_SCENARIOS[0]!, DEFAULT_SETTINGS, mulberry32).runFor(1000);
+    const compact = new CompactSimulation(PRESET_SCENARIOS[0]!, DEFAULT_SETTINGS, mulberry32).runFor(1000);
+    expect(summarize(objects.history).extinctAt).toEqual({ rabbit: null, fox: null });
+    expect(compact.history).toEqual(objects.history);
   });
 });
 

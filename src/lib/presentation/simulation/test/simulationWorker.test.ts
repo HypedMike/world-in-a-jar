@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { CompactSimulation, DEFAULT_SETTINGS, Simulation } from "../../../application";
-import { PRESET_SCENARIOS } from "../../app/constants/presetScenarios";
 import { mulberry32 } from "../../../util/Mulberry32";
 import { CellKind } from "../constants/jarCells";
 import { encodeCells, encodeCompactCells } from "../JarCells";
@@ -10,9 +9,9 @@ import { WorkerSimulationClient } from "../worker/WorkerSimulationClient";
 import type { SimulationError, SimulationFrame } from "../interfaces/simulationClient";
 import { SimulationHost } from "../SimulationHost";
 import type { Scenario } from "../../../jar";
-import { jarFrom } from "../../../../testing/helpers";
+import { jarFrom, preset } from "../../../../testing/helpers";
 
-const scenario = PRESET_SCENARIOS[0]!;
+const scenario = preset("Town jar");
 const settings = DEFAULT_SETTINGS;
 const flush = () => new Promise((r) => setTimeout(r, 0));
 

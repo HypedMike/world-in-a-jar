@@ -1,6 +1,7 @@
 import { AnimalFactory, DEFAULT_TRAITS, type SpeciesTraits } from "../lib/animal";
 import { Ecosystem, type UpdateOrder } from "../lib/ecosystem";
-import { Jar } from "../lib/jar";
+import { Jar, type Scenario } from "../lib/jar";
+import { PRESET_SCENARIOS } from "../lib/presentation/app/constants/presetScenarios";
 import { Mulberry32 } from "../lib/util/Mulberry32";
 import { JarTextFormat } from "../lib/jar/JarTextFormat";
 
@@ -12,6 +13,13 @@ export const HAND_TRAITS: SpeciesTraits = {
   rabbit: { birthRate: 0, averageAge: 100, deathRandomness: 0 },
   fox: { birthRate: 1, averageAge: 100, deathRandomness: 0, energyGain: 4, birthEnergy: 10 },
 };
+
+/** The built-in start whose name begins with `name`, wherever it is in the list. */
+export function preset(name: string): Scenario {
+  const found = PRESET_SCENARIOS.find((s) => s.name.startsWith(name));
+  if (!found) throw new Error(`No preset called "${name}"`);
+  return found;
+}
 
 /** Death ages, if random, are drawn from `seed`. */
 export function jarFrom(rows: string[], traits: SpeciesTraits = DEFAULT_TRAITS, seed = 0): Jar {

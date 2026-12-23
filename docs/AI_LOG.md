@@ -353,3 +353,25 @@ on their own they don't remove the per-animal objects.
 setting in the UI and protocol, `compact/test/compact.test.ts`,
 `compact/test/models.perf.test.ts` (`pnpm bench`), and docs in
 `docs/domains.md` and `README.md`.
+
+## A starting state where both species last
+
+**Prompt:** "can
+you find some initial settings to make the populations live longer?".
+
+**Answer used:** the app opened on the Town jar (40×40), where the rabbits died
+out at tick 12 and the foxes at tick 19. Grid size matters most: after the first
+crash a small grid has only a few animals left, so one species soon reaches
+zero. Runs on random starts (20% rabbits, 4% foxes, row by row, birth chance
+0.2), counting those with both species alive at tick 1000: 0 of 20 at 40×40, 13
+of 40 at 60×60, 30 of 40 at 80×80, 39 of 40 at 100×100 and 40 of 40 at 120×120.
+
+The app now opens on a new "Region jar (120x120)" (seed 42), and the default
+rabbit birth chance is 0.2 instead of 0.3. With that seed both species lasted
+3000 ticks at birth chances from 0.10 to 0.30, but one died out by tick 27 at
+0.35 and 0.40. Town was kept as the example of a collapse, because
+[update-order.md](update-order.md) uses it.
+
+**Output:** `presetScenarios.ts`, `animal/constants/traits.ts`, a test that both
+species last 1000 ticks in both models, and a `preset(name)` test helper, so
+tests no longer depend on the order of the list.

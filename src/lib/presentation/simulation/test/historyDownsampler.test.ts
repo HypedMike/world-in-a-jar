@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SETTINGS, Simulation, type PopulationSample } from "../../../application";
-import { PRESET_SCENARIOS } from "../../app/constants/presetScenarios";
 import { mulberry32 } from "../../../util/Mulberry32";
 import { HistoryDownsampler } from "../HistoryDownsampler";
 import { MAX_HISTORY_BUCKETS } from "../constants/historyDownsampler";
 import { InProcessSimulationClient } from "../SimulationClient";
 import type { SimulationFrame } from "../interfaces/simulationClient";
+import { preset } from "../../../../testing/helpers";
 
-const scenario = PRESET_SCENARIOS[0]!;
+const scenario = preset("Town jar");
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
 /** A smooth wave per species, with one spike and one crash hidden inside it. */

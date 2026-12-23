@@ -4,9 +4,8 @@ import { DEFAULT_TRAITS, type SpeciesTraits } from "../../animal";
 import { CompactSimulation, DEFAULT_SETTINGS, Simulation, type SimulationSettings } from "../../application";
 import { UPDATE_ORDERS, type UpdateOrder } from "../../ecosystem";
 import { JarTextFormat } from "../../jar/JarTextFormat";
-import { PRESET_SCENARIOS } from "../../presentation/app/constants/presetScenarios";
 import { Mulberry32, mulberry32 } from "../../util/Mulberry32";
-import { HAND_TRAITS, tickRows } from "../../../testing/helpers";
+import { HAND_TRAITS, tickRows, preset } from "../../../testing/helpers";
 
 function compactTickRows(rows: string[], order: UpdateOrder, traits: SpeciesTraits = HAND_TRAITS): string[] {
   const jar = CompactJar.fromSnapshot(JarTextFormat.parse(rows), traits, new Mulberry32(0));
@@ -67,7 +66,7 @@ describe("compact model gives exactly the same runs as the object model", () => 
     for (const [name, base] of variants) {
       it(`${order}, ${name}: same history and same jar for 150 ticks`, () => {
         const settings = { ...base, order };
-        for (const scenario of PRESET_SCENARIOS.slice(0, 2)) {
+        for (const scenario of [preset("Town jar"), preset("City jar")]) {
           const objects = new Simulation(scenario, settings, mulberry32).runFor(150);
           const compact = new CompactSimulation(scenario, settings, mulberry32).runFor(150);
           expect(compact.history).toEqual(objects.history);
@@ -78,7 +77,7 @@ describe("compact model gives exactly the same runs as the object model", () => 
   }
 
   it("draws the same death ages when a scenario is loaded", () => {
-    const scenario = PRESET_SCENARIOS[0]!;
+    const scenario = preset("Town jar");
     const objects = new Simulation(scenario, DEFAULT_SETTINGS, mulberry32);
     const compact = new CompactSimulation(scenario, DEFAULT_SETTINGS, mulberry32);
     const deathAges = objects.jar.animals().map((a) => a.deathAge);
@@ -87,7 +86,7 @@ describe("compact model gives exactly the same runs as the object model", () => 
   });
 
   it("replay() goes back to the exact start", () => {
-    const sim = new CompactSimulation(PRESET_SCENARIOS[0]!, DEFAULT_SETTINGS, mulberry32).runFor(50);
+    const sim = new CompactSimulation(preset("Town jar"), DEFAULT_SETTINGS, mulberry32).runFor(50);
     const first = sim.history.slice();
     sim.replay();
     sim.runFor(50);
@@ -97,7 +96,7 @@ describe("compact model gives exactly the same runs as the object model", () => 
 
 describe("CompactJar", () => {
   it("keeps the population counts in step with the cells", () => {
-    const jar = CompactJar.fromSnapshot(PRESET_SCENARIOS[1]!.snapshot, DEFAULT_TRAITS, new Mulberry32(1));
+    const jar = CompactJar.fromSnapshot(preset("City jar").snapshot, DEFAULT_TRAITS, new Mulberry32(1));
     const ecosystem = new CompactEcosystem("shuffled", DEFAULT_TRAITS);
     const random = new Mulberry32(2);
     for (let t = 0; t < 100; t++) {
@@ -116,7 +115,7 @@ describe("CompactJar", () => {
   });
 
   it("tick() leaves its input alone; clone() is a deep copy", () => {
-    const jar = CompactJar.fromSnapshot(PRESET_SCENARIOS[0]!.snapshot, DEFAULT_TRAITS, new Mulberry32(1));
+    const jar = CompactJar.fromSnapshot(preset("Town jar").snapshot, DEFAULT_TRAITS, new Mulberry32(1));
     const before = jar.toSnapshot();
     const next = new CompactEcosystem("row-major", DEFAULT_TRAITS).tick(jar, new Mulberry32(1));
     expect(jar.toSnapshot()).toEqual(before);
