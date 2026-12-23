@@ -1,0 +1,30 @@
+{
+  "name": "world-in-a-jar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "B13 - A little ecosystem in a jar: a toy rabbits-and-foxes grid simulation.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "bench": "BENCH=1 NODE_OPTIONS=--expose-gc vitest run src/lib/compact/test/models.perf.test.ts --silent=false"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  }
+}
