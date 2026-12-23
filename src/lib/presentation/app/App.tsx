@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { DEFAULT_SETTINGS, type SimulationSettings } from "../../application";
+import { ComparePanel } from "./compare/ComparePanel";
 import { JarPanel } from "./jar/JarPanel";
 import { ThemePicker } from "./ThemePicker";
 import { useScenarios } from "./jar/useScenarios";
@@ -8,7 +9,7 @@ import type { SimulationThread } from "../simulation/interfaces/simulationThread
 import type { SimulationModel } from "../simulation/interfaces/simulationModel";
 
 /** The page. */
-export function App({ presets, simulations, monitor }: AppProps) {
+export function App({ presets, simulations, comparison, monitor }: AppProps) {
   const scenarios = useScenarios(presets);
   const [settings, setSettings] = useState<SimulationSettings>(DEFAULT_SETTINGS);
   const [thread, setThread] = useState<SimulationThread>("worker");
@@ -38,6 +39,8 @@ export function App({ presets, simulations, monitor }: AppProps) {
           onModelChange={setModel}
           monitor={monitor}
         />
+        {/* Task 2: the same start with two parameter values */}
+        <ComparePanel scenario={scenarios.selected} settings={settings} clients={comparison} />
       </main>
     </>
   );

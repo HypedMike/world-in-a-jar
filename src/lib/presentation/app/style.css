@@ -360,3 +360,28 @@ button:disabled {
   font-weight: 400;
   color: var(--muted);
 }
+
+.compare-run {
+  margin-top: 14px;
+}
+
+.compare-table {
+  display: block;
+  overflow-x: auto;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 6px 16px 6px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.compare-table th {
+  font-weight: 500;
+  color: var(--muted);
+}

@@ -208,6 +208,7 @@ presentation/
   app/          main.tsx, App, Tabs, ThemePicker, theme, style.css
     constants/  presetScenarios, theme
     jar/        JarPanel, JarSettings, PlaybackControls, JarCanvas, JarRenderer, StartSelect, useScenarios
+    compare/    ComparePanel, ComparisonTable, useComparison
     charts/     LineChart, pickRows
     perf/       PerfMonitor, PerfView, WorkerHeapProbe
     controls/   NumberField, RangeField, OrderOptions, useNativeChange
@@ -221,10 +222,11 @@ shown here.
 
 | Piece | Kind | What it does |
 | --- | --- | --- |
-| `main.tsx` | composition root | Creates the concrete parts (seeded generator, presets, one simulation client per thread) and passes them to `App` as props. Apart from the worker entry (`simulation/worker/simulation.worker.ts`), which picks the generator for its own thread, it's the only file that knows which adapters are used. |
+| `main.tsx` | composition root | Creates the concrete parts (seeded generator, presets, one simulation client per thread, two more for the comparison) and passes them to `App` as props. Apart from the worker entry (`simulation/worker/simulation.worker.ts`), which picks the generator for its own thread, it's the only file that knows which adapters are used. |
 | `PRESET_SCENARIOS` | data | The built-in starting states: four generated jars (town, city, state, world) and the 3×1 hand-worked example. The generated ones are built with `ScenarioGenerator` and Mulberry32 from a fixed seed; the hand-worked one is written as text and read by `JarTextFormat`. |
 | `App` | component | The page. Holds the settings, the selected starting state, and which thread and model the simulation uses. |
 | `JarPanel` | component | Task 1: the jar and, next to it, two tabs: **Settings** (starting state, birth chance, average ages, death randomness, update order, whether the simulation runs in the worker or on the page thread, and which model it runs on) and **Monitor**. Below the tabs, always visible: speed, play, step, replay and the counts. Then the live chart. Runs the play loop (`requestAnimationFrame`), which asks the simulation worker for ticks at the chosen speed and waits for each answer before asking again. Shows the latest frame. A new start or new settings replays from tick 0. If the simulation fails, it stops playing and shows the reason until the next frame arrives; Replay starts the run again. |
+| `ComparePanel` | component | Task 2: replays the selected start twice, with two rabbit birth chances and the same other rules, and plots both runs on one chart (run B dashed) above a `ComparisonTable`. `useComparison` runs them for 250 ticks, each in its own worker, on the compact model because it is faster and gives the same run. The workers stop when the runs end. Changing the start or a shared rule cancels the runs and clears the result. While they run, their memory counts towards "Worker heap" in the Monitor. |
 | `JarSettings` | component | The content of the **Settings** tab: starting state and rules. Stateless: it reports every change to `JarPanel`. |
 | `PlaybackControls` | component | Speed, play, step, replay and the counts, below the tabs. Stateless. |
 | `JarCanvas` | component | Draws the latest frame with `JarRenderer` when a new frame arrives and when the window is resized. |

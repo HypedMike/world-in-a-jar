@@ -48,7 +48,8 @@ src/lib/
   presentation/
     app/                  the React UI: main.tsx (composition root), PresetScenarios, App, Tabs, ThemePicker
                           (light/dark), CSS, and one folder per feature: jar/ (panel, canvas,
-                          renderer, starting states), charts/, perf/ (Monitor tab), controls/ (form fields)
+                          renderer, starting states), compare/ (two runs on one
+                          chart), charts/, perf/ (Monitor tab), controls/ (form fields)
     simulation/           runs the simulation and sends frames to the UI, on the page's thread
                           or in a Web Worker (worker/)
                           (each folder keeps its unit tests in its own test/ folder)
@@ -79,6 +80,7 @@ in `Traits.ts`, a case in `AnimalFactory`, and a colour in `JarRenderer`.
 | Task | Where |
 | --- | --- |
 | 1. Grid with two populations, one parameter, replay a start | `lib/animal`, `lib/ecosystem`, `lib/application/Simulation.ts`, "The jar" panel |
+| 2. Same start, two parameter values, plotted | "Compare two runs" panel, `lib/presentation/app/compare` |
 | 2. Hand-worked update | `docs/hand-worked-update.md`, `src/lib/ecosystem/test/ecosystem.test.ts` |
 | 2. Result that depends on update order | `docs/update-order.md`, `lib/ecosystem/UpdateOrder.ts` |
 | 3. AI prompts and checks | `docs/AI_LOG.md` |

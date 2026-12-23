@@ -15,6 +15,7 @@ const render = () =>
         worker: new InProcessSimulationClient(mulberry32),
         page: new InProcessSimulationClient(mulberry32),
       }}
+      comparison={[new InProcessSimulationClient(mulberry32), new InProcessSimulationClient(mulberry32)]}
       monitor={new PerfMonitor({ readHeap: () => null })}
     />,
   );
@@ -23,7 +24,7 @@ describe("App", () => {
   it("renders the jar panel with the first preset selected at tick 0", () => {
     const html = render();
     expect(html).toContain("The jar");
-    expect(html).not.toContain("Compare two runs");
+    expect(html).toContain("Compare two runs");
     expect(html).toContain(PRESET_SCENARIOS[0]!.name);
     expect(html).toMatch(/<dt>Tick<\/dt><dd>0<\/dd>/);
     // Settings and Monitor share one tab list; Settings is open, Monitor isn't rendered.
